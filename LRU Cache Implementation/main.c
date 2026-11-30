@@ -78,7 +78,8 @@ void removeHashMap(Cache *cache,int key){
         if(current->key==key){
             if(previous==NULL){
                 cache->hashTable[index]=current->next;
-            }else{
+            }
+            else{
                 previous->next=current->next;
             }
             free(current);
@@ -94,7 +95,8 @@ void insertAtHead(Cache *cache,Node *node){
     node->next=cache->head;
     if(cache->head!=NULL){
         cache->head->prev=node;
-    }else{
+    }
+    else{
         cache->tail=node;
     }
     cache->head=node;
@@ -103,12 +105,14 @@ void insertAtHead(Cache *cache,Node *node){
 void removeNode(Cache *cache,Node *node){
     if(node->prev!=NULL){
         node->prev->next=node->next;
-    }else{
+    }
+    else{
         cache->head=node->next;
     }
     if(node->next!=NULL){
         node->next->prev=node->prev;
-    }else{
+    }
+    else{
         cache->tail=node->prev;
     }
     node->prev=NULL;
