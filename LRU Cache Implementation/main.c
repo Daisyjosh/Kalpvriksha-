@@ -236,17 +236,20 @@ int main(){
                 destroyCache(cache);
                 cache=createCache(capacity);
             }
-        }else if(strcmp(command,"put")==0){
+        }
+        else if(strcmp(command,"put")==0){
             char data[BUFFER_SIZE];
             if(sscanf(input,"%49s %d %1023s",command,&key,data)==3){
                 put(cache,key,data);
             }
-        }else if(strcmp(command,"get")==0){
+        }
+        else if(strcmp(command,"get")==0){
             if(sscanf(input,"%49s %d",command,&key)==2){
                 char *result=get(cache,key);
                 if(result==NULL){
                     printf("NULL\n");
-                }else{
+                }
+                else{
                     printf("%s\n",result);
                 }
             }
